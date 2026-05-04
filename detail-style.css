@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+
+.detail-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Montserrat', sans-serif;
+    color: #3e3328;
+}
+
+.back-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.back-link:hover { color: #000; }
+
+.book-detail-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.book-cover-large {
+    background: #e67e22; 
+    padding: 40px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.book-cover-large img {
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border-radius: 4px;
+}
+
+.book-meta-top {
+    color: #e67e22;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.book-title-large {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #2c251e;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.book-author-large {
+    font-size: 1.2rem;
+    color: #6a5d4d;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.rating-stars {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #eae5d9;
+    display: flex;
+    align-items: center;
+}
+
+.rating-text {
+    font-size: 0.9rem;
+    color: #888;
+    margin-left: 15px;
+}
+
+.book-description {
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #4a4137;
+}
+
+.book-meta-table {
+    width: 100%;
+    max-width: 400px;
+    border-collapse: collapse;
+}
+
+.book-meta-table td {
+    padding: 10px 0;
+    font-size: 0.95rem;
+}
+
+.book-meta-table td:first-child {
+    color: #888;
+    width: 150px;
+}
+
+/* Qiymət Müqayisəsi */
+.price-comparison-box {
+    background: #fff;
+    border: 1px solid #eae5d9;
+    padding: 30px;
+    border-radius: 5px;
+    margin-bottom: 60px;
+}
+
+.price-comparison-box h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.best-offer {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.store-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #eae5d9;
+}
+
+.badge {
+    border: 1px solid #ddd;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    color: #888;
+    border-radius: 3px;
+}
+
+.cheapest-tag {
+    color: #e67e22;
+    font-size: 0.7rem;
+    margin-left: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.store-price {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.view-btn {
+    color: #e67e22;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Rəylər Hissəsi */
+.reviews-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.reviews-section h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #2c251e;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+form input:focus, form textarea:focus {
+    border-color: #e67e22;
+}
+
+.star-rating-input {
+    font-size: 2rem;
+    color: #ccc;
+    margin-bottom: 20px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.star-rating-input span:hover,
+.star-rating-input span.active {
+    color: #e67e22;
+}
+
+.submit-btn {
+    background: transparent;
+    border: 1px solid #3e3328;
+    padding: 12px 30px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.submit-btn:hover {
+    background: #3e3328;
+    color: #fff;
+}
+
+.no-reviews {
+    color: #888;
+    font-style: italic;
+}
+
+.review-item {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #eae5d9;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.review-item h4 { 
+    margin-bottom: 10px; 
+    font-size: 1.1rem;
+}
+
+.review-item p {
+    color: #555;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .book-detail-grid { grid-template-columns: 1fr; }
+    .reviews-section { grid-template-columns: 1fr; }
+    .store-row { grid-template-columns: 1fr auto; gap: 10px; }
+    .badge, .store-name span { display: none; }
+}

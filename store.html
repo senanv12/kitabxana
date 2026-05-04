@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitabxanam - Mağaza</title>
+    <link rel="stylesheet" href="main-style.css">
+    <link rel="stylesheet" href="store-style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo" style="text-decoration: none; color: inherit; cursor: pointer;">Kitabxanam</a>
+        <nav class="nav-links">
+            <a href="main.html" class="nav-link">KATALOQ</a>
+            <a href="favorites.html" class="nav-link">SEVİMLİLƏR</a>
+            <a href="store.html" class="nav-link active">MAĞAZA</a>
+        </nav>
+        <div class="nav-icons" style="display: flex; gap: 15px; align-items: center;">
+            <div class="user-icon" id="profileBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <a href="index.html" class="logout-icon" title="Çıxış">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Sayt Hazırlayanlar</h2>
+            <div class="creators-list">
+                <div class="creator">
+                    <div class="creator-avatar">SN</div>
+                    <h3>Sənubər Namazova</h3>
+                    <p>Full-Stack Developer</p>
+                </div>
+                <div class="creator">
+                    <div class="creator-avatar">NA</div>
+                    <h3>Nazilə Abdullayeva</h3>
+                    <p>UI/UX Designer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="store-hero">
+            <div class="hero-left">
+                <h1>Kitab Mağazası</h1>
+                <p>Seçkin nəşrləri ən uyğun qiymətlərlə əldə edin. Hər kitab sevgiyle seçilmişdir.</p>
+            </div>
+            <div class="hero-image">
+                <div class="bookshelf-illustration">
+                    📚
+                </div>
+            </div>
+        </section>
+
+        <section class="store-filters">
+            <button class="filter-btn active" data-filter="all">Hamısı</button>
+            <button class="filter-btn" data-filter="bestseller">Bestseller</button>
+            <button class="filter-btn" data-filter="new">Yeni Nəşr</button>
+            <button class="filter-btn" data-filter="discount">Endirimli</button>
+        </section>
+
+        <section class="store-grid" id="storeGrid"></section>
+
+        <section class="testimonials">
+            <h2>Müştəri Rəyləri</h2>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"Kitab seçimi işte mükəmməl! Ən sevdiyim kitabları tapdım."</p>
+                    <p class="testimonial-author">- Aynur M.</p>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"Qiymətlər çox yaxşı, çeşidi böyükdür. Meqə sərfəli!"</p>
+                    <p class="testimonial-author">- Vüqar Q.</p>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"Kütləvi sifarişim çox tez gəldi. Təşəkkür edirəm!"</p>
+                    <p class="testimonial-author">- Leyla Ə.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="char-container" class="char-box">
+        <img id="main-char" src="./images/stabil.png" draggable="false">
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast">
+        <div class="toast-content">
+            <span class="toast-icon">✓</span>
+            <span class="toast-text">Səbətə əlavə edildi!</span>
+        </div>
+    </div>
+
+    <script src="store-script.js"></script>
+</body>
+</html>

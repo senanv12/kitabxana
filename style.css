@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Lobster&family=Oswald:wght@700&family=Pacifico&family=Playfair+Display:ital,wght@1,700&family=Bangers&family=Creepster&family=Montserrat:wght@600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #fcf9f2 0%, #fef5e7 50%, #f9f1e6 100%); /* Light gradient background */
+    color: #222; 
+    font-family: sans-serif;
+    overflow: hidden; /* Sürüşmə zolağını gizlədirik */
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+}
+
+/* --- Yaradıcıların Adları (Azərbaycan Şrifti Dəstəkli) --- */
+.sparkles-text {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200; 
+    font-size: 0.9rem; 
+    font-family: 'Montserrat', sans-serif; /* Az. əlifbası tam dəstəklənir */
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 1px;
+    padding: 10px 20px;
+}
+
+.sparkles-text strong {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ulduzların (Sparkles) animasiyası */
+.sparkle-icon {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    animation: sparkleAnim 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes sparkleAnim {
+    0% { opacity: 0; transform: scale(0) rotate(75deg); }
+    50% { opacity: 1; transform: scale(var(--scale)) rotate(120deg); }
+    100% { opacity: 0; transform: scale(0) rotate(150deg); }
+}
+
+/* --- İnteraktiv Xarakter --- */
+.interactive-character {
+    position: fixed;
+    bottom: 0; 
+    left: 30px; 
+    height: 180px; 
+    z-index: 1000; /* Ən öndə olması üçün */
+    cursor: grab;
+    user-select: none;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+}
+
+.interactive-character:active {
+    cursor: grabbing;
+}
+
+/* --- Parallax Arxa Plan və Kitablar --- */
+.parallax-wrapper {
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.parallax-item {
+    position: absolute;
+    border-radius: 4px;
+    opacity: 0.15; /* Solğun arxa plan effekti */
+    filter: grayscale(0.8);
+    transition: opacity 0.4s ease, filter 0.4s ease, transform 0.3s ease, box-shadow 0.4s ease;
+    object-fit: cover;
+    pointer-events: auto; /* Hover və klik üçün aktiv */
+    cursor: grab; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.parallax-item:active {
+    cursor: grabbing; 
+}
+
+.parallax-item:hover {
+    opacity: 1;
+    filter: grayscale(0);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    z-index: 100 !important;
+    transform: scale(1.1) !important; 
+}
+
+/* --- Mərkəzi Məzmun (Başlıq və Düymə) --- */
+.content {
+    flex: 1;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: center;
+    padding-top: 15vh; 
+    pointer-events: none; /* Arxa plana klik etməyə imkan verir */
+}
+
+.dynamic-title {
+    font-size: 8rem; 
+    font-family: 'Playfair Display', serif;
+    color: #111;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    display: flex;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.dynamic-title span {
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.subtitle {
+    color: #555;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    font-family: 'Playfair Display', sans-serif;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    color: #4b3621;
+    text-decoration: none;
+    border: 1px solid #e0d5c1;
+    border-radius: 50px;
+    background: #fdfaf6;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    pointer-events: auto;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.start-btn:hover {
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+}
+
+/* Mobil cihazlar üçün uyğunlaşdırma */
+@media (max-width: 768px) {
+    .dynamic-title {
+        font-size: 3.5rem; /* Telefondan baxanda başlıq kiçilir */
+        text-align: center;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .interactive-character {
+        height: 120px; /* Mobil üçün xarakter biraz kiçilir */
+        left: 15px;
+    }
+
+    .start-btn {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+
+    .sparkles-text {
+        font-size: 0.7rem;
+        width: 90%;
+        text-align: center;
+    }
+}

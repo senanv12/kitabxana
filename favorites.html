@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitabxanam - Sevimlilər</title>
+    <link rel="stylesheet" href="main-style.css">
+    <style>
+        .price-tag { font-weight: bold; color: #d35400; font-size: 1.2rem; margin-top: 5px; }
+        .buy-btn { background: #000; color: #fff; border: none; padding: 10px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; transition: 0.3s; }
+        .buy-btn:hover { background: #333; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo" style="text-decoration: none; color: inherit; cursor: pointer;">Kitabxanam</a>
+        <nav class="nav-links">
+            <a href="main.html" class="nav-link">KATALOQ</a>
+            <a href="favorites.html" class="nav-link active">SEVİMLİLƏR</a>
+            <a href="store.html" class="nav-link">MAĞAZA</a>
+        </nav>
+        <div class="nav-icons" style="display: flex; gap: 15px; align-items: center;">
+            <div class="user-icon" id="profileBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <a href="index.html" class="logout-icon" title="Çıxış">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Sayt Hazırlayanlar</h2>
+            <div class="creators-list">
+                <div class="creator">
+                    <div class="creator-avatar">SN</div>
+                    <h3>Sənubər Namazova</h3>
+                    <p>Full-Stack Developer</p>
+                </div>
+                <div class="creator">
+                    <div class="creator-avatar">NA</div>
+                    <h3>Nazilə Abdullayeva</h3>
+                    <p>UI/UX Designer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Sevimli Kitablarım</h1>
+            <p>Ən sevdiyim kitabların kolleksiyası</p>
+        </section>
+        <section class="book-grid" id="favoritesGrid"></section>
+    </main>
+
+    <div id="char-container" class="char-box">
+        <img id="main-char" src="./images/stabil.png" draggable="false">
+    </div>
+
+    <script src="favorites-script.js"></script>
+</body>
+</html>

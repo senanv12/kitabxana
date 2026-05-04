@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitab Detalları</title>
+    <!-- Mövcud navbar və fontlar üçün ana css-i çəkirik -->
+    <link rel="stylesheet" href="main-style.css">
+    <!-- Sırf bu səhifənin xüsusi dizaynı üçün -->
+    <link rel="stylesheet" href="detail-style.css">
+</head>
+<body style="background-color: #fdfaf6;">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="main.html" class="logo" style="text-decoration: none; color: inherit; cursor: pointer;">Kitabxanam</a>
+        <nav class="nav-links">
+            <a href="main.html" class="nav-link">KATALOQ</a>
+            <a href="favorites.html" class="nav-link">SEVİMLİLƏR</a>
+            <a href="store.html" class="nav-link">MAĞAZA</a>
+        </nav>
+        <div class="nav-icons" style="display: flex; gap: 15px; align-items: center;">
+            <div class="user-icon" id="profileBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <a href="index.html" class="logout-icon" title="Çıxış">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Sayt Hazırlayanlar</h2>
+            <div class="creators-list">
+                <div class="creator">
+                    <div class="creator-avatar">SN</div>
+                    <h3>Sənubər Namazova</h3>
+                    <p>Full-Stack Developer</p>
+                </div>
+                <div class="creator">
+                    <div class="creator-avatar">NA</div>
+                    <h3>Nazilə Abdullayeva</h3>
+                    <p>UI/UX Designer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container detail-container">
+        <a href="main.html" class="back-link">← Bütün kitablara qayıt</a>
+        
+        <!-- Üst Hissə: Şəkil və Məlumatlar -->
+        <div class="book-detail-grid">
+            <div class="book-cover-large">
+                <img id="detailCover" src="" alt="Kitab qapağı">
+            </div>
+            <div class="book-info-large">
+                <p class="book-meta-top"><span id="detailCategory"></span> · <span id="detailYear"></span></p>
+                <h1 id="detailTitle" class="book-title-large">Yüklənir...</h1>
+                <p id="detailAuthor" class="book-author-large"></p>
+                
+                <div class="rating-stars">
+                    <span id="starDisplay" style="color: #e67e22; cursor: pointer;">☆☆☆☆☆</span> 
+                    <span class="rating-text">Hələ rəy yoxdur</span>
+                </div>
+                
+                <p id="detailDesc" class="book-description"></p>
+                
+                <table class="book-meta-table">
+                    <tr><td>Səhifə sayı</td><td id="detailPages"></td></tr>
+                    <tr><td>Nəşr ili</td><td id="detailYearTable"></td></tr>
+                    <tr><td>Kateqoriya</td><td id="detailCategoryTable"></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orta Hissə: Qiymət Müqayisəsi -->
+        <div class="price-comparison-box">
+            <h3>🏷 Harda ucuz tapmaq olar</h3>
+            <p class="best-offer">Ən sərfəli təklif: <strong id="bestPriceTxt">25.90 ₼</strong> — Alinino</p>
+            
+            <div class="store-list">
+                <div class="store-row best-price">
+                    <span class="badge">YENİ</span>
+                    <span class="store-name">Alinino <span class="cheapest-tag">ƏN UCUZ</span></span>
+                    <span class="store-price" id="price1">25.90 ₼</span>
+                    <a href="#" class="view-btn">Bax ↗</a>
+                </div>
+                <div class="store-row">
+                    <span class="badge">YENİ</span>
+                    <span class="store-name">Libraff</span>
+                    <span class="store-price" id="price2">26.50 ₼</span>
+                    <a href="#" class="view-btn">Bax ↗</a>
+                </div>
+                <div class="store-row">
+                    <span class="badge">YENİ</span>
+                    <span class="store-name">Akademkitab</span>
+                    <span class="store-price" id="price3">28.00 ₼</span>
+                    <a href="#" class="view-btn">Bax ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Hissə: Rəylər -->
+        <div class="reviews-section">
+            <div class="write-review">
+                <h2>Rəy yazın</h2>
+                <form id="reviewForm">
+                    <label>Adınız</label>
+                    <input type="text" id="reviewerName" required placeholder="Adınızı daxil edin...">
+                    
+                    <label>Qiymətləndirmə</label>
+                    <div class="star-rating-input" id="reviewStars">
+                        <span data-val="1">☆</span><span data-val="2">☆</span><span data-val="3">☆</span><span data-val="4">☆</span><span data-val="5">☆</span>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0" required>
+                    
+                    <label>Rəyiniz</label>
+                    <textarea id="reviewText" rows="4" required placeholder="Kitab haqqında fikirləriniz..."></textarea>
+                    
+                    <button type="submit" class="submit-btn">Göndər</button>
+                </form>
+            </div>
+            
+            <div class="read-reviews">
+                <h2>Oxucu rəyləri</h2>
+                <div id="reviewsList" class="reviews-list">
+                    <p class="no-reviews">Bu kitab haqqında ilk rəyi siz yazın.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="detail-script.js"></script>
+</body>
+</html>
